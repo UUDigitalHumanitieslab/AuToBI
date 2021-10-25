@@ -1494,12 +1494,10 @@ public class AuToBI {
 
         String hyp_feature = task.getHypFeature();
         registerFeatureExtractor(new HypothesizedEventFeatureExtractor(hyp_feature, classifier, fs));
-        autobi_fs.insertRequiredFeature(hyp_feature);
 
         if (getBooleanParameter("distributions", false)) {
           String dist_feature = task.getDistFeature();
           registerFeatureExtractor(new HypothesizedDistributionFeatureExtractor(dist_feature, classifier, fs));
-          autobi_fs.insertRequiredFeature(dist_feature);
         }
         if (hasParameter("arff_file")) {
           // If a user is writing the features to an arff file, make the features used in any classification
@@ -1520,11 +1518,6 @@ public class AuToBI {
 
       if (hasParameter("arff_file")) {
         autobi_fs.writeArff(getParameter("arff_file"), "AuToBIGenerated");
-      }
-
-      for (String task : getClassificationTasks()) {
-        AuToBIUtils.info(task);
-        AuToBIUtils.info(evaluateTaskPerformance(task, autobi_fs));
       }
 
       if (hasParameter("out_file")) {
